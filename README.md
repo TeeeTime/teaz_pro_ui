@@ -52,11 +52,14 @@ useTheme() // applies the saved/system theme to <html data-theme>
 
 | Export | What |
 | ------ | ---- |
-| `GridLayout`, `GridItem` | Square-cell, container-query-driven grid, with an optional phone mode. Details: [`src/components/grid/README.md`](src/components/grid/README.md). |
+| `GridLayout`, `GridItem` | Square-cell, container-query-driven grid, with an optional phone mode, tablet spans and an edit mode. Details: [`src/components/grid/README.md`](src/components/grid/README.md). |
+| `useGridEditor`, `TileEditChrome`, `packDense` | Drag to move, drag to resize and keyboard editing for a dense-flow grid (iOS Control Center style); `packDense` predicts CSS dense placement in JS. |
+| `Sheet` | Panel over the page: drawer from the right, bottom sheet on phones. |
 | `TopBar` | App header: `appName` (or slot) on the left, optional `homeUrl` home button, avatar menu with built-in theme cycling and optional `avatarUrl` picture, emits `select`. The default menu is Account / Sign out. |
 | `Avatar`, `avatarUrl()`, `ACCOUNT_URL` | A user's profile picture with an initials fallback; `avatarUrl(id, size)` builds its URL at `account.teaz.pro` from the Keycloak user id. |
 | `Icon` | `<Icon name="box" />`, name-based lookup over `@lucide/vue`. Add icons in `src/components/icons/Icon.vue`. |
 | `AppTile`, `AgendaTile`, `StatSparklineTile`, `StatusListTile`, `ProgressListTile`, `SearchFieldTile` | Presentational tile contents for a `GridItem`. List tiles page through rows that don't fit. |
+| `StatusListTile` `summary` | "4/5 operational" line for small tiles. |
 | `NoAccessTile` | Stand-in when the user lacks an app's role; use in a non-clickable `GridItem`. |
 | `useTheme()`, `THEMES`, `THEME_LABELS` | Shared theme state (`light` / `dark` / `dark-blue`), persisted in `localStorage`. |
 | `AppStat`, `AgendaEvent`, `ProgressRow`, `StatusRow`, `*Props` | Types. |
@@ -71,6 +74,7 @@ the tokens there, copy the file here, then release a new version.
 npm install
 npm run build       # dist/index.js, dist/style.css, dist/*.d.ts
 npm run type-check
+npm test            # vitest (packDense)
 ```
 
 To try changes in an app before releasing, from the app's `frontend/`:

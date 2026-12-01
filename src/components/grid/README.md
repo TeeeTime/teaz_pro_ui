@@ -104,6 +104,39 @@ it can shrink itself. `StatusListTile` and `ProgressListTile` work with
 </GridLayout>
 ```
 
+## Tablet spans
+
+`tabletColSpan` / `tabletRowSpan` size an item on containers up to 1024px
+wide, where the responsive grid is down to 3 columns (phone mode, if on,
+still wins under 640px). Unset, the desktop spans apply — fine up to 3
+wide; a wider span would make CSS add implicit columns.
+
+## Edit mode (`useGridEditor`, `TileEditChrome`)
+
+For grids whose items are an ordered list placed by dense flow (like iOS's
+Control Center): a move changes an item's index and everything else flows
+around it, so there are no gaps to manage and one order serves every
+breakpoint.
+
+- `GridItem`'s `editing` makes the content inert (no clicks, pagers or
+  focus inside), the cell focusable, and adds a gentle wiggle (the `rotate`
+  property, so it never fights a FLIP `transform`; off with reduced
+  motion). `placeholder` turns the cell into the dashed spot where a dragged
+  item will land. The `#edit` slot is for `TileEditChrome` (remove, size
+  button, resize handle).
+- `useGridEditor` handles pointer drags (mouse after 4px; touch after a
+  short hold, so the page still scrolls), the resize handle, auto-scroll
+  near the viewport edge, keyboard editing and aria-live announcements. It
+  reports intent only (`move`, `resize`, `remove`); the owner updates its
+  list and animates the reflow with a `<TransitionGroup>` around the items.
+- To find where a dragged item would land it packs the list once per
+  candidate index with `packDense` — the same algorithm as CSS
+  `grid-auto-flow: row dense`, in JS — and picks the index that puts the
+  item closest to the pointer, after the pointer settles for 80ms. Track
+  sizes are read from the grid's computed style, so breakpoints are never
+  duplicated in JS. Rendering stays pure CSS as described below; nothing
+  here sizes a cell.
+
 ### Why the cells are square
 
 `GridLayout` computes one `--cell-size`: `(100cqw - gap * (columns - 1)) /

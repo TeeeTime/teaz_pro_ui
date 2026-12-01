@@ -8,5 +8,7 @@
     "rootDir": "./src",
     "outDir": "./dist",
     "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.build.tsbuildinfo"
-  }
+  },
+  // Tests aren't part of the published types.
+  "exclude": ["src/**/*.test.ts"]
 }

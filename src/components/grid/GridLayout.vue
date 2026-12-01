@@ -154,6 +154,18 @@ const rootStyle = computed(() => ({
   GridItem's own `.grid-item[data-v-…]` placement whatever the CSS order.
 -->
 <style>
+/*
+ * Tablet spans (GridItem's tabletColSpan / tabletRowSpan), at the widths
+ * where the responsive grid is down to 3 columns. Before the phone rules
+ * below, with the same specificity, so phone mode wins under 640px.
+ */
+@container (max-width: 1024px) {
+  .grid-layout.grid-layout--responsive > .grid-item {
+    grid-column: var(--grid-item-tablet-col);
+    grid-row: var(--grid-item-tablet-row);
+  }
+}
+
 @container (max-width: 640px) {
   /*
    * Columns split the width evenly; rows are no longer squares tied to the

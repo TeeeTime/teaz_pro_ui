@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import Icon from '../icons/Icon.vue'
 import TilePager from './TilePager.vue'
 import { useFitPaging } from '../../composables/useFitPaging'
@@ -8,6 +9,11 @@ export interface StatusListTileProps {
   icon: string
   name: string
   statuses: StatusRow[]
+  /**
+   * A summary line under the header ("4/5 operational"), for small tiles
+   * where only a row or two of the list fits.
+   */
+  summary?: boolean
 }
 
 const props = defineProps<StatusListTileProps>()
@@ -22,6 +28,15 @@ const STATE_LABEL: Record<StatusRow['state'], string> = {
   critical: 'Down',
 }
 
+const operational = computed(() => props.statuses.filter((row) => row.state === 'good').length)
+const worst = computed<StatusRow['state']>(() =>
+  props.statuses.some((row) => row.state === 'critical')
+    ? 'critical'
+    : props.statuses.some((row) => row.state === 'warning')
+      ? 'warning'
+      : 'good',
+)
+
 // One line per row; two (name above state) when the tile is too narrow, see the container query.
 const { listEl, page, pageCount, visible } = useFitPaging(() => props.statuses, '--status-row-height', 30)
 </script>
@@ -32,6 +47,11 @@ const { listEl, page, pageCount, visible } = useFitPaging(() => props.statuses, 
       <Icon class="status-tile__icon" :name="icon" />
       <span class="status-tile__name">{{ name }}</span>
     </div>
+
+    <p v-if="summary && statuses.length" class="status-tile__summary">
+      <span class="status-tile__swatch" :class="`status-tile__swatch--${worst}`" aria-hidden="true" />
+      {{ operational }}/{{ statuses.length }} operational
+    </p>
 
     <div ref="listEl" class="status-tile__body">
       <ul class="status-tile__list">
@@ -76,6 +96,17 @@ const { listEl, page, pageCount, visible } = useFitPaging(() => props.statuses, 
 .status-tile__name {
   font-size: 0.95rem;
   font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.status-tile__summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
   color: var(--color-text-primary);
 }
 

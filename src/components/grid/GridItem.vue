@@ -23,6 +23,21 @@ export interface GridItemProps {
   phoneRowSpan?: number | 'auto'
   /** Position in the phone grid (CSS `order`), so phones can list cells in another order. */
   phoneOrder?: number
+  /**
+   * Columns / rows on containers up to 1024px wide (3 columns at most), above
+   * phone mode. Unset: `colSpan` / `rowSpan` — which for a span wider than the
+   * grid makes CSS add implicit columns, so set it for anything over 3 wide.
+   */
+  tabletColSpan?: number
+  tabletRowSpan?: number
+  /**
+   * Edit mode (a grid editor, see useGridEditor): the content becomes inert
+   * (no clicks, pagers or focus inside it), the cell itself is focusable and
+   * not clickable, and it wiggles gently while it waits to be moved.
+   */
+  editing?: boolean
+  /** The cell is being dragged: it stays in the grid as a placeholder for where it will land. */
+  placeholder?: boolean
 }
 
 const props = withDefaults(defineProps<GridItemProps>(), {
@@ -31,6 +46,8 @@ const props = withDefaults(defineProps<GridItemProps>(), {
   clickable: false,
   disabled: false,
   phoneRowSpan: 'auto',
+  editing: false,
+  placeholder: false,
 })
 
 const emit = defineEmits<{
@@ -49,7 +66,12 @@ const style = computed(() => ({
   '--grid-item-phone-col': props.phoneColSpan ? `span ${props.phoneColSpan}` : '1 / -1',
   '--grid-item-phone-row': phoneAuto.value ? 'auto' : `span ${props.phoneRowSpan}`,
   '--grid-item-phone-order': props.phoneOrder ?? 0,
+  '--grid-item-tablet-col': `span ${props.tabletColSpan ?? props.colSpan}`,
+  '--grid-item-tablet-row': `span ${props.tabletRowSpan ?? props.rowSpan}`,
+  // Smaller for bigger cells, so every cell's edges travel about the same (well under a pixel).
+  '--grid-item-wiggle': `${(0.18 / Math.max(props.colSpan, props.rowSpan)).toFixed(3)}deg`,
 }))
+const interactive = computed(() => props.clickable && !props.editing)
 /*
  * No aspect-ratio here. It used to be set to `colSpan / rowSpan` as a
  * fallback for the one frame before GridLayout's old JS measurement ran —
@@ -66,7 +88,7 @@ const style = computed(() => ({
  */
 
 function handleClick(event: MouseEvent | KeyboardEvent) {
-  if (props.disabled) return
+  if (props.disabled || props.editing) return
   emit('click', event)
 }
 </script>
@@ -74,17 +96,27 @@ function handleClick(event: MouseEvent | KeyboardEvent) {
 <template>
   <div
     class="grid-item"
-    :class="{ 'grid-item--clickable': clickable, 'grid-item--disabled': disabled, 'grid-item--phone-auto': phoneAuto }"
+    :class="{
+      'grid-item--clickable': interactive,
+      'grid-item--disabled': disabled,
+      'grid-item--phone-auto': phoneAuto,
+      'grid-item--editing': editing,
+      'grid-item--placeholder': placeholder,
+    }"
     :style="style"
-    :role="clickable ? 'button' : undefined"
-    :tabindex="clickable && !disabled ? 0 : undefined"
+    :role="interactive ? 'button' : editing ? 'group' : undefined"
+    :tabindex="(interactive && !disabled) || editing ? 0 : undefined"
     :aria-disabled="disabled || undefined"
     :aria-label="ariaLabel"
     @click="handleClick"
     @keydown.enter="handleClick"
-    @keydown.space.prevent="handleClick"
+    @keydown.space.prevent="!editing && handleClick($event)"
   >
-    <slot />
+    <!-- display: contents, so the wrapper changes nothing about the layout; inert still covers its subtree. -->
+    <div class="grid-item__content" :inert="editing || undefined">
+      <slot />
+    </div>
+    <slot v-if="editing" name="edit" />
   </div>
 </template>
 
@@ -129,5 +161,67 @@ function handleClick(event: MouseEvent | KeyboardEvent) {
 .grid-item--disabled {
   cursor: not-allowed;
   opacity: 0.5;
+}
+
+.grid-item__content {
+  display: contents;
+}
+
+/*
+ * The wiggle uses the individual `rotate` property, not `transform`: moving
+ * cells are animated with an inline `transform` (TransitionGroup's FLIP), and
+ * an animation on `transform` would override it.
+ */
+/* Visible overflow, so the remove button can sit on the corner; tile contents fit their cell anyway. */
+.grid-item--editing {
+  position: relative;
+  overflow: visible;
+  cursor: grab;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  animation: grid-item-wiggle 0.9s ease-in-out infinite alternate;
+}
+
+.grid-item--editing:nth-child(2n) {
+  animation-delay: -0.45s;
+  animation-duration: 0.8s;
+}
+
+.grid-item--editing:nth-child(3n) {
+  animation-delay: -0.2s;
+  animation-duration: 1s;
+}
+
+.grid-item--editing:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.grid-item--placeholder {
+  animation: none;
+  background-color: transparent;
+  border: 2px dashed var(--color-accent);
+  box-shadow: none;
+}
+
+.grid-item--placeholder > * {
+  visibility: hidden;
+}
+
+@keyframes grid-item-wiggle {
+  from {
+    rotate: calc(-1 * var(--grid-item-wiggle, 0.18deg));
+  }
+  to {
+    rotate: var(--grid-item-wiggle, 0.18deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grid-item--editing {
+    animation: none;
+  }
 }
 </style>
