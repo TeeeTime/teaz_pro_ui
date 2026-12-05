@@ -10,7 +10,7 @@ are in `teaz_pro/docs/STYLE_GUIDE.md`.
 Distributed straight from GitHub, pinned to a tag:
 
 ```sh
-npm install github:TeeeTime/teaz_pro_ui#v0.7.0
+npm install github:TeeeTime/teaz_pro_ui#v0.11.0
 ```
 
 npm clones the repo and runs `prepare` (= `npm run build`), so `dist/` is
@@ -23,6 +23,7 @@ Docker build stage: `RUN apk add --no-cache git` on `node:*-alpine`.
 /* src/assets/main.css */
 @import '@teeetime/teaz-pro-ui/themes.css'; /* color/shape tokens, required */
 @import '@teeetime/teaz-pro-ui/base.css';   /* house reset + body styles, optional */
+@import '@teeetime/teaz-pro-ui/controls.css'; /* .btn, .field, .label, .notice, ... */
 ```
 
 ```ts
@@ -55,6 +56,9 @@ useTheme() // applies the saved/system theme to <html data-theme>
 | `GridLayout`, `GridItem` | Square-cell, container-query-driven grid, with an optional phone mode, tablet spans and an edit mode. Details: [`src/components/grid/README.md`](src/components/grid/README.md). |
 | `useGridEditor`, `TileEditChrome`, `packDense` | Drag to move, drag to resize and keyboard editing for a dense-flow grid (iOS Control Center style); `packDense` predicts CSS dense placement in JS. |
 | `Sheet` | Panel over the page: drawer from the right, bottom sheet on phones. |
+| `controls.css` | Shared classes for plain markup: `.btn` (`--primary`, `--danger`, `--ghost`, `--small`, `--icon`, `--link`), `.field` (input, textarea, select), `.label`, `.section-label`, `.hint`, `.form-row`, `.notice` (`--error`, `--working`), `.empty-state`, `.icon--spin`, `.visually-hidden`. Bigger targets and 16px fields on touch screens. |
+| `Switch` | On/off switch with its label in the default slot, `v-model` boolean (a `role="switch"` checkbox underneath). |
+| `SegmentedControl` | A few views or ranges side by side, `v-model` the value, `options` `{ value, label }[]`, `label` for screen readers. |
 | `TopBar` | App header: `appName` (or slot) on the left, optional `homeUrl` home button, avatar menu with built-in theme cycling and optional `avatarUrl` picture, emits `select`. The default menu is Account / Sign out. |
 | `Avatar`, `avatarUrl()`, `ACCOUNT_URL` | A user's profile picture with an initials fallback; `avatarUrl(id, size)` builds its URL at `account.teaz.pro` from the Keycloak user id. |
 | `Icon` | `<Icon name="box" />`, name-based lookup over `@lucide/vue`. Add icons in `src/components/icons/Icon.vue`. |

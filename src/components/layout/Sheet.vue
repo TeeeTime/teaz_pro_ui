@@ -70,12 +70,14 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown, true))
   position: fixed;
   inset: 0;
   z-index: 900;
+  /* It covers the screen, so it's the container the phone layout below asks about. */
+  container-type: size;
 }
 
 .sheet__backdrop {
   position: absolute;
   inset: 0;
-  background-color: rgba(0, 0, 0, 0.35);
+  background-color: var(--color-backdrop);
 }
 
 .sheet__panel {
@@ -158,13 +160,13 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown, true))
 }
 
 /* Phones: a sheet from the bottom, most of the screen tall. */
-@media (max-width: 688px) {
+@container (max-width: 688px) {
   .sheet__panel {
     top: auto;
     left: 0;
     width: 100%;
-    max-height: 85vh;
-    max-height: 85dvh;
+    max-height: 85cqh;
+    padding-bottom: env(safe-area-inset-bottom);
     border-left: none;
     border-top: 1px solid var(--color-border);
     box-shadow: 0 -8px 32px var(--color-shadow-strong);

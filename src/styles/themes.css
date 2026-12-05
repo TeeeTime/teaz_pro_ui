@@ -72,6 +72,7 @@
 
   --color-shadow: rgba(16, 24, 40, 0.08);
   --color-shadow-strong: rgba(16, 24, 40, 0.14);
+  --color-backdrop: rgba(16, 24, 40, 0.35);
 
   /*
    * Content colors: what users pick for text and text backgrounds in
@@ -120,6 +121,7 @@
 
   --color-shadow: rgba(0, 0, 0, 0.4);
   --color-shadow-strong: rgba(0, 0, 0, 0.55);
+  --color-backdrop: rgba(0, 0, 0, 0.5);
 
   --color-content-gray: #a6acb7;
   --color-content-gray-bg: #353a44;
@@ -159,6 +161,7 @@
 
   --color-shadow: rgba(0, 8, 24, 0.5);
   --color-shadow-strong: rgba(0, 8, 24, 0.65);
+  --color-backdrop: rgba(0, 8, 24, 0.55);
 
   --color-content-gray: #a3b2c7;
   --color-content-gray-bg: #243650;

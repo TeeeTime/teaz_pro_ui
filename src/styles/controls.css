@@ -1,0 +1,314 @@
+/*
+ * Shared controls: buttons, form fields, labels, notices, empty states.
+ * Plain classes, so they work on any element (<button>, <a>, <RouterLink>,
+ * <input>, <textarea>, <select>). Tokens only, sharp corners; see
+ * teaz_pro/docs/STYLE_GUIDE.md. Needs themes.css.
+ *
+ *   <button class="btn btn--primary">Save</button>
+ *   <button class="btn btn--icon btn--ghost" aria-label="Close"><Icon name="x" /></button>
+ *   <div class="form-row"><label class="label" for="n">Name</label><input id="n" class="field" /></div>
+ */
+
+/* --- Buttons ------------------------------------------------------------ */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 14px;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--color-text-primary);
+  text-decoration: none;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition:
+    color var(--transition-fast),
+    background-color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--color-surface-hover);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.btn .icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+/* The main action of a view or dialog: at most one per place. */
+.btn--primary {
+  color: var(--color-text-on-accent);
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.btn--primary:hover:not(:disabled) {
+  background: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+}
+
+/* Destructive. Status red is a mark, not a text color (COLOR_SCHEMES.md): red border and icon, normal text. */
+.btn--danger {
+  border-color: var(--color-status-critical);
+}
+
+.btn--danger .icon {
+  color: var(--color-status-critical);
+}
+
+/* Without a frame until hovered: toolbars, rows, close buttons. */
+.btn--ghost {
+  background: transparent;
+  border-color: transparent;
+}
+
+.btn--ghost.btn--icon {
+  color: var(--color-text-secondary);
+}
+
+.btn--ghost.btn--icon:hover:not(:disabled) {
+  color: var(--color-text-primary);
+}
+
+.btn--small {
+  min-height: 30px;
+  padding: 0 10px;
+  font-size: 0.8125rem;
+}
+
+/* Icon only (give it an aria-label): a square. Framed by default, borderless with btn--ghost. */
+.btn--icon {
+  width: 36px;
+  padding: 0;
+}
+
+.btn--icon .icon {
+  width: 18px;
+  height: 18px;
+}
+
+.btn--icon.btn--small {
+  width: 30px;
+}
+
+.btn--icon.btn--small .icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* Inline, looks like a link: "Reset", "Clear limits". */
+.btn--link {
+  min-height: 0;
+  padding: 0;
+  color: var(--color-accent);
+  background: none;
+  border: 0;
+}
+
+.btn--link:hover:not(:disabled) {
+  background: none;
+  text-decoration: underline;
+}
+
+/* A refresh icon while loading: <Icon name="refresh" class="icon--spin" />. */
+.icon--spin {
+  animation: teaz-spin 1s linear infinite;
+}
+
+@keyframes teaz-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icon--spin {
+    animation: none;
+  }
+}
+
+/* --- Form fields -------------------------------------------------------- */
+
+/* A label with its field (and hint); rows in a form keep their distance. */
+.form-row + .form-row {
+  margin-top: 16px;
+}
+
+/* The label above a field. */
+.label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
+/* Small uppercase heading over a section or a card ("Weekly distance", "Options"). */
+.section-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+/* A text input, textarea or select. */
+.field {
+  width: 100%;
+  min-height: 36px;
+  padding: 7px 10px;
+  font: inherit;
+  font-size: 0.9rem;
+  /* Not the body's 1.6: as tall as a .btn next to it. */
+  line-height: 1.3;
+  color: var(--color-text-primary);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.field::placeholder {
+  color: var(--color-text-secondary);
+}
+
+.field:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -1px;
+}
+
+.field:disabled {
+  opacity: 0.55;
+}
+
+textarea.field {
+  min-height: 80px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+/* Explanation under a field or a control. */
+.hint {
+  margin-top: 6px;
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary);
+}
+
+/* --- Messages ----------------------------------------------------------- */
+
+/* A message in the flow of the page: "Couldn't load", "Syncing…". */
+.notice {
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  font-size: 0.9rem;
+  color: var(--color-text-primary);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+
+.notice--error {
+  border-left: 3px solid var(--color-status-critical);
+}
+
+.notice--working {
+  border-left: 3px solid var(--color-accent);
+}
+
+/* A centered message for empty and error states, with optional icon and actions. */
+.empty-state {
+  max-width: 480px;
+  margin: 64px auto;
+  padding: 0 24px;
+  text-align: center;
+}
+
+.empty-state__icon {
+  width: 40px;
+  height: 40px;
+  color: var(--color-text-secondary);
+}
+
+.empty-state__title {
+  margin-top: 12px;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.empty-state__text {
+  margin-top: 8px;
+  color: var(--color-text-secondary);
+}
+
+.empty-state__actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+/* --- Helpers ------------------------------------------------------------ */
+
+/* For screen readers only. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/*
+ * Touch: bigger targets, and fields at 16px, below which iOS zooms the page
+ * on focus (and a full-height app stays zoomed).
+ */
+@media (pointer: coarse) {
+  .btn {
+    min-height: 40px;
+  }
+
+  .btn--icon {
+    width: 40px;
+  }
+
+  .btn--small {
+    min-height: 36px;
+  }
+
+  .btn--icon.btn--small {
+    width: 36px;
+  }
+
+  .btn--link {
+    min-height: 0;
+    padding: 8px 0;
+  }
+
+  .field {
+    min-height: 40px;
+    font-size: 16px;
+  }
+}

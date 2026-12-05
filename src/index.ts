@@ -20,6 +20,11 @@ export { default as Sheet } from './components/layout/Sheet.vue'
 export type { SheetProps } from './components/layout/Sheet.vue'
 export { ACCOUNT_URL, avatarUrl } from './avatar'
 
+export { default as Switch } from './components/controls/Switch.vue'
+export type { SwitchProps } from './components/controls/Switch.vue'
+export { default as SegmentedControl } from './components/controls/SegmentedControl.vue'
+export type { SegmentedControlProps, SegmentedOption } from './components/controls/SegmentedControl.vue'
+
 export { default as AppTile } from './components/tiles/AppTile.vue'
 export type { AppTileProps } from './components/tiles/AppTile.vue'
 export { default as AgendaTile } from './components/tiles/AgendaTile.vue'
