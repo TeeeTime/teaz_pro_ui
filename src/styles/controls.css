@@ -172,7 +172,7 @@
   color: var(--color-text-secondary);
 }
 
-/* A text input, textarea or select. */
+/* A text input, textarea or select. Page-colored: it sits on a panel, card or dialog. */
 .field {
   width: 100%;
   min-height: 36px;
@@ -185,6 +185,11 @@
   background: var(--color-bg);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
+}
+
+/* Directly on the page background instead: surface-colored, so it still stands out. */
+.field--on-page {
+  background: var(--color-surface);
 }
 
 .field::placeholder {
