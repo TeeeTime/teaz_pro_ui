@@ -49,6 +49,35 @@ useTheme() // applies the saved/system theme to <html data-theme>
 </template>
 ```
 
+## Theme
+
+One color scheme for every Teaz app in a browser: the **cookie
+`teaz-theme`** on `Domain=teaz.pro`, read and written by every app and the
+Keycloak login page. Locally it's host-only, which still spans all
+`localhost` ports. The first `useTheme()` moves an app's old `localStorage`
+copy into it. A tab picks up a change made in another app when it becomes
+visible again. Each device has its own choice: there is no per-account copy.
+
+Paint the right scheme before the app's JS loads, first thing in
+`index.html`'s `<head>` (keep it in step with `useTheme.ts`):
+
+```html
+<script>
+  // The Teaz color scheme before the first paint: see teaz_pro_ui's useTheme.ts.
+  ;(function () {
+    var m = document.cookie.match(/(?:^|; )teaz-theme=(light|dark|dark-blue)(?:;|$)/)
+    var t = m && m[1]
+    try {
+      t = t || localStorage.getItem('teaz-theme')
+    } catch (e) {}
+    if (t !== 'light' && t !== 'dark' && t !== 'dark-blue') {
+      t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+    }
+    document.documentElement.setAttribute('data-theme', t)
+  })()
+</script>
+```
+
 ## Contents
 
 | Export | What |
@@ -65,7 +94,7 @@ useTheme() // applies the saved/system theme to <html data-theme>
 | `AppTile`, `AgendaTile`, `StatSparklineTile`, `StatusListTile`, `ProgressListTile`, `SearchFieldTile` | Presentational tile contents for a `GridItem`. List tiles page through rows that don't fit. |
 | `StatusListTile` `summary` | "4/5 operational" line for small tiles. |
 | `NoAccessTile` | Stand-in when the user lacks an app's role; use in a non-clickable `GridItem`. |
-| `useTheme()`, `THEMES`, `THEME_LABELS` | Shared theme state (`light` / `dark` / `dark-blue`), persisted in `localStorage`. |
+| `useTheme()`, `THEMES`, `THEME_LABELS` | Shared theme state (`light` / `dark` / `dark-blue`), in the `teaz-theme` cookie shared by all Teaz apps. See [Theme](#theme). |
 | `AppStat`, `AgendaEvent`, `ProgressRow`, `StatusRow`, `*Props` | Types. |
 | `themes.css`, `base.css`, `style.css` | Tokens, base styles, compiled component styles. |
 

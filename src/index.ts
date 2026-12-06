@@ -40,7 +40,7 @@ export type { ProgressListTileProps } from './components/tiles/ProgressListTile.
 export { default as NoAccessTile } from './components/tiles/NoAccessTile.vue'
 export type { NoAccessTileProps } from './components/tiles/NoAccessTile.vue'
 
-export { useTheme, THEMES, THEME_LABELS } from './composables/useTheme'
+export { useTheme, THEMES, THEME_LABELS, THEME_COOKIE } from './composables/useTheme'
 export type { ThemeName } from './composables/useTheme'
 
 export type { AppStat, AgendaEvent, ProgressRow, StatusRow } from './types'
